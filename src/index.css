@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* =========================================================
+   THEME 1 (DEFAULT): SLEEK DARK FINTECH + UDAIPUR GOLD
+   ========================================================= */
+:root[data-theme="fintech"] {
+  --bg-canvas: #070b14;
+  --bg-elevated: #0e1526;
+  --bg-card: rgba(16, 24, 43, 0.82);
+  --bg-card-solid: #11192e;
+  --surface-inset: rgba(4, 8, 18, 0.55);
+  --surface-danger: rgba(244, 63, 94, 0.14);
+  --surface-amber: rgba(245, 185, 66, 0.14);
+  --surface-emerald: rgba(16, 185, 129, 0.14);
+  --surface-sky: rgba(56, 189, 248, 0.14);
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(245, 185, 66, 0.48);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #f5b942;
+  --accent-secondary: #38bdf8;
+  --accent-emerald: #34d399;
+  --accent-danger: #fb7185;
+  --accent-purple: #818cf8;
+  --glow-primary: rgba(245, 185, 66, 0.22);
+  --glow-secondary: rgba(56, 189, 248, 0.22);
+  --grid-line: rgba(148, 163, 184, 0.06);
+  --stage-radial: radial-gradient(circle at 75% 22%, rgba(56, 189, 248, 0.12), transparent 46%),
+    radial-gradient(circle at 18% 82%, rgba(245, 185, 66, 0.11), transparent 48%);
+  --font-heading: var(--font-display);
+}
+
+/* =========================================================
+   THEME 2: WARM EDITORIAL STORYBOOK (DAYLIGHT / PAPER)
+   ========================================================= */
+:root[data-theme="editorial"] {
+  --bg-canvas: #f7f4ec;
+  --bg-elevated: #efeae0;
+  --bg-card: rgba(255, 253, 248, 0.94);
+  --bg-card-solid: #fffdf8;
+  --surface-inset: rgba(30, 41, 59, 0.06);
+  --surface-danger: rgba(190, 18, 60, 0.1);
+  --surface-amber: rgba(180, 83, 9, 0.11);
+  --surface-emerald: rgba(4, 120, 87, 0.1);
+  --surface-sky: rgba(3, 105, 161, 0.1);
+  --border-subtle: rgba(30, 41, 59, 0.15);
+  --border-strong: rgba(180, 83, 9, 0.5);
+  --text-primary: #141b29;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent-primary: #9a3412;
+  --accent-secondary: #0369a1;
+  --accent-emerald: #047857;
+  --accent-danger: #be123c;
+  --accent-purple: #4338ca;
+  --glow-primary: rgba(180, 83, 9, 0.13);
+  --glow-secondary: rgba(3, 105, 161, 0.13);
+  --grid-line: rgba(30, 41, 59, 0.05);
+  --stage-radial: radial-gradient(circle at 80% 15%, rgba(2, 132, 199, 0.08), transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(180, 83, 9, 0.08), transparent 45%);
+  --font-heading: var(--font-editorial);
+}
+
+/* =========================================================
+   THEME 3: UDAIPUR ROYAL EMERALD & GEMINI CYBER
+   ========================================================= */
+:root[data-theme="royal"] {
+  --bg-canvas: #061314;
+  --bg-elevated: #0b1f21;
+  --bg-card: rgba(11, 34, 37, 0.85);
+  --bg-card-solid: #0d2629;
+  --surface-inset: rgba(3, 14, 15, 0.6);
+  --surface-danger: rgba(251, 113, 133, 0.15);
+  --surface-amber: rgba(251, 191, 36, 0.14);
+  --surface-emerald: rgba(52, 211, 153, 0.14);
+  --surface-sky: rgba(45, 212, 191, 0.14);
+  --border-subtle: rgba(45, 212, 191, 0.18);
+  --border-strong: rgba(251, 191, 36, 0.5);
+  --text-primary: #ecfdf5;
+  --text-secondary: #bceae3;
+  --text-muted: #78b3aa;
+  --accent-primary: #fbbf24;
+  --accent-secondary: #2dd4bf;
+  --accent-emerald: #34d399;
+  --accent-danger: #fb7185;
+  --accent-purple: #a78bfa;
+  --glow-primary: rgba(251, 191, 36, 0.22);
+  --glow-secondary: rgba(45, 212, 191, 0.22);
+  --grid-line: rgba(45, 212, 191, 0.06);
+  --stage-radial: radial-gradient(circle at 75% 20%, rgba(45, 212, 191, 0.14), transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(251, 191, 36, 0.12), transparent 50%);
+  --font-heading: var(--font-display);
+}
+
+/* =========================================================
+   THEME 4: GOOGLE CLOUD CLEAN STUDIO (HIGH-CONTRAST LIGHT)
+   ========================================================= */
+:root[data-theme="google"] {
+  --bg-canvas: #f8fafd;
+  --bg-elevated: #eef3fb;
+  --bg-card: rgba(255, 255, 255, 0.96);
+  --bg-card-solid: #ffffff;
+  --surface-inset: rgba(26, 115, 232, 0.06);
+  --surface-danger: rgba(217, 48, 37, 0.09);
+  --surface-amber: rgba(227, 116, 0, 0.1);
+  --surface-emerald: rgba(30, 142, 62, 0.1);
+  --surface-sky: rgba(26, 115, 232, 0.1);
+  --border-subtle: rgba(26, 115, 232, 0.16);
+  --border-strong: rgba(26, 115, 232, 0.48);
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --accent-primary: #1a73e8;
+  --accent-secondary: #b45309;
+  --accent-emerald: #137333;
+  --accent-danger: #c5221f;
+  --accent-purple: #7627bb;
+  --glow-primary: rgba(26, 115, 232, 0.14);
+  --glow-secondary: rgba(227, 116, 0, 0.12);
+  --grid-line: rgba(26, 115, 232, 0.05);
+  --stage-radial: radial-gradient(circle at 80% 18%, rgba(26, 115, 232, 0.09), transparent 45%),
+    radial-gradient(circle at 18% 84%, rgba(30, 142, 62, 0.08), transparent 45%);
+  --font-heading: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.stage-bg {
+  background-color: var(--bg-canvas);
+  background-image:
+    var(--stage-radial),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+.glass-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.accent-ring {
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 0 36px -8px var(--glow-primary);
+}
+
+dialog {
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  max-width: min(92vw, 760px);
+  width: 100%;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  margin: auto;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(3, 7, 18, 0.72);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.ambient-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: floatSlow 4.8s ease-in-out infinite;
+  }
+}
+
+.motion-paused .ambient-float,
+.motion-paused .scan-beam {
+  animation-play-state: paused !important;
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(360%);
+    opacity: 0;
+  }
+}
+
+.scan-beam {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: scanSweep 2.6s ease-in-out infinite;
+  }
+}
+
+input[type="range"] {
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
