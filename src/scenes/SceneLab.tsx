@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { Check, Code2, Copy, Play, Sparkles, Terminal } from 'lucide-react';
 import { AI_STUDIO_LAB_1, AI_STUDIO_LAB_2 } from '../data/indianDataset';
+import { COLAB_NB_1_URL } from '../components/WorkshopKitPage';
 
 interface SceneLabProps {
   labNumber: 1 | 2;
@@ -181,20 +182,30 @@ export function SceneLab({ labNumber, beat, onOpenKit }: SceneLabProps) {
             })}
           </div>
 
-          {/* Compact QR (points straight to live Workshop Kit + Notebooks!) + Copy Strip */}
+          {/* Dynamic QR: AI Studio Hub in studio mode, direct 1-click Google Colab in colab mode! */}
           <div className="glass-panel rounded-2xl p-3.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="p-1.5 bg-white rounded-xl shrink-0">
                 <QRCodeSVG
-                  value="https://dev-paisabot-ai-finance-891121067050.asia-south1.run.app/?mode=kit"
+                  value={
+                    viewMode === 'colab'
+                      ? COLAB_NB_1_URL
+                      : 'https://dev-paisabot-ai-finance-891121067050.asia-south1.run.app/?mode=kit'
+                  }
                   size={74}
                   level="M"
                 />
               </div>
               <div className="text-xs md:text-sm">
-                <div className="font-bold text-[var(--text-primary)]">Scan for AI Studio + Colab Kit</div>
+                <div className="font-bold text-[var(--text-primary)]">
+                  {viewMode === 'colab'
+                    ? 'Scan to Open Directly in Colab'
+                    : 'Scan for AI Studio + Colab Kit'}
+                </div>
                 <div className="font-mono-code text-xs text-[var(--text-muted)]">
-                  Prompts + Notebook #{labNumber} (.ipynb)
+                  {viewMode === 'colab'
+                    ? '01_Dev_PaisaBot_AI_in_Finance_Workshop.ipynb'
+                    : 'Prompts + 1-Click Colab Notebooks'}
                 </div>
               </div>
             </div>

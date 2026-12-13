@@ -2,6 +2,12 @@ import { useState } from 'react';
 import { Check, Copy, Download, ExternalLink, Sparkles } from 'lucide-react';
 import { AI_STUDIO_LAB_1, AI_STUDIO_LAB_2 } from '../data/indianDataset';
 
+export const COLAB_NB_1_URL =
+  'https://colab.research.google.com/github/keshan/community_days_udaipur_2026/blob/main/notebooks/01_Dev_PaisaBot_AI_in_Finance_Workshop.ipynb';
+export const COLAB_NB_2_URL =
+  'https://colab.research.google.com/github/keshan/community_days_udaipur_2026/blob/main/notebooks/02_PaisaBot_MultiAgent_ADK_and_Local_Gemma.ipynb';
+export const GITHUB_REPO_URL = 'https://github.com/keshan/community_days_udaipur_2026';
+
 export function WorkshopKitPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -36,12 +42,22 @@ export function WorkshopKitPage() {
               By Keshan Sodimana (GDE in AI · AI Architect, LSEG) · Cloud Community Days Udaipur 2026
             </p>
           </div>
-          <a
-            href="/"
-            className="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold hover:bg-slate-800"
-          >
-            ← Back to Slides
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-semibold hover:bg-slate-800 inline-flex items-center gap-1.5"
+            >
+              GitHub Repo <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="/"
+              className="px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-semibold hover:bg-slate-800"
+            >
+              ← Slides
+            </a>
+          </div>
         </div>
 
         {/* Quick Launch Cards */}
@@ -64,31 +80,39 @@ export function WorkshopKitPage() {
 
           <div className="p-5 rounded-2xl bg-slate-900 border border-sky-400/40 flex flex-col justify-between gap-3">
             <div>
-              <div className="text-xs font-mono-code font-bold text-sky-400 uppercase">Python / Colab Track</div>
-              <div className="font-heading text-xl font-bold mt-1">Download Colab Notebooks</div>
+              <div className="text-xs font-mono-code font-bold text-sky-400 uppercase">1-Click Google Colab Track</div>
+              <div className="font-heading text-xl font-bold mt-1">Open Directly in Colab</div>
               <p className="text-xs text-slate-400 mt-1">
-                Download `.ipynb` and upload at{' '}
-                <a href="https://colab.research.google.com" target="_blank" rel="noreferrer" className="text-sky-300 underline">
-                  colab.research.google.com
-                </a>
-                .
+                Launches straight from GitHub into Google Colab — zero downloads needed.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-col gap-2">
               <a
-                href="/notebooks/01_Dev_PaisaBot_AI_in_Finance_Workshop.ipynb"
-                download
-                className="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-200 text-xs font-mono-code font-bold inline-flex items-center gap-1.5"
+                href={COLAB_NB_1_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-200 text-xs font-mono-code font-bold inline-flex items-center justify-between gap-1.5"
               >
-                <Download className="w-3.5 h-3.5" /> Notebook #1 (GenAI)
+                <span>Notebook #1 · Gemini Structured JSON, Tools &amp; RAG</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               </a>
               <a
-                href="/notebooks/02_PaisaBot_MultiAgent_ADK_and_Local_Gemma.ipynb"
-                download
-                className="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-mono-code font-bold inline-flex items-center gap-1.5"
+                href={COLAB_NB_2_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs font-mono-code font-bold inline-flex items-center justify-between gap-1.5"
               >
-                <Download className="w-3.5 h-3.5" /> Notebook #2 (ADK + Gemma)
+                <span>Notebook #2 · Google ADK 3-Agent CFO + Local Gemma</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               </a>
+              <div className="flex gap-3 pt-1 text-[11px] text-slate-400">
+                <a href="/notebooks/01_Dev_PaisaBot_AI_in_Finance_Workshop.ipynb" download className="hover:text-slate-200 inline-flex items-center gap-1">
+                  <Download className="w-3 h-3" /> Raw .ipynb #1
+                </a>
+                <a href="/notebooks/02_PaisaBot_MultiAgent_ADK_and_Local_Gemma.ipynb" download className="hover:text-slate-200 inline-flex items-center gap-1">
+                  <Download className="w-3 h-3" /> Raw .ipynb #2
+                </a>
+              </div>
             </div>
           </div>
         </div>
