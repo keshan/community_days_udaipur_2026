@@ -1,13 +1,20 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
-import { CheckCircle2, HeartHandshake } from 'lucide-react';
+import { CheckCircle2, HeartHandshake, Maximize2 } from 'lucide-react';
+import { QrSpotlightOverlay } from '../components/QrSpotlightOverlay';
 
 interface SceneProps {
   beat: number;
   onOpenKit: () => void;
 }
 
+const KIT_URL = 'https://dev-paisabot-ai-finance-891121067050.asia-south1.run.app/?mode=kit';
+
 export function SceneFinale({ beat, onOpenKit }: SceneProps) {
+  const [manualQrOpen, setManualQrOpen] = useState(false);
+  const qrSpotlightOpen = beat >= 2 || manualQrOpen;
+
   return (
     <div className="w-full h-full flex flex-col justify-start xl:justify-center px-6 md:px-10 lg:px-14 py-3 gap-4 overflow-y-auto">
       <div className="flex flex-wrap items-end justify-between gap-3 shrink-0">
@@ -95,13 +102,17 @@ export function SceneFinale({ beat, onOpenKit }: SceneProps) {
             className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4"
           >
             <div className="flex items-center gap-4">
-              <div className="p-2.5 bg-white rounded-2xl shrink-0 shadow-lg">
-                <QRCodeSVG
-                  value="https://dev-paisabot-ai-finance-891121067050.asia-south1.run.app/?mode=kit"
-                  size={96}
-                  level="M"
-                />
-              </div>
+              <button
+                type="button"
+                onClick={() => setManualQrOpen(true)}
+                title="Click (or press →) to zoom QR for the auditorium"
+                className="relative p-2.5 bg-white rounded-2xl shrink-0 shadow-lg cursor-pointer transition-transform hover:scale-105"
+              >
+                <QRCodeSVG value={KIT_URL} size={96} level="M" />
+                <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[var(--accent-emerald)] text-slate-950 flex items-center justify-center shadow">
+                  <Maximize2 className="w-3.5 h-3.5" />
+                </span>
+              </button>
               <div>
                 <div className="font-heading text-2xl font-bold flex items-center gap-2">
                   <HeartHandshake className="w-6 h-6 text-[var(--accent-primary)]" />
@@ -124,6 +135,19 @@ export function SceneFinale({ beat, onOpenKit }: SceneProps) {
           </motion.div>
         </motion.div>
       </div>
+
+      {/* Centered Auditorium QR Zoom Overlay (Beat 2 via → arrow, or click the QR card anytime) */}
+      <QrSpotlightOverlay
+        open={qrSpotlightOpen}
+        onClose={manualQrOpen ? () => setManualQrOpen(false) : undefined}
+        eyebrow="Thank You, Udaipur! · Open Q&A"
+        title="Scan for Prompts & Both Colab Notebooks"
+        subtitle="Take home the full Dev & PaisaBot workshop kit: AI Studio prompts, Indian UPI dataset, Google ADK multi-agent code & local Gemma setup."
+        url={KIT_URL}
+        urlLabel="dev-paisabot-ai-finance ... .run.app/?mode=kit"
+        accentColor="var(--accent-emerald)"
+        footerHint="Press ← to return to Finale slide"
+      />
     </div>
   );
 }

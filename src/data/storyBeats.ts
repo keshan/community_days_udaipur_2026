@@ -111,12 +111,13 @@ export const STORY_SCENES: SceneDefinition[] = [
     durationMin: 6,
     startMinute: 24,
     aiConcept: 'Live Build: Structured Output Schema',
-    totalBeats: 4,
+    totalBeats: 5,
     speakerNotes: [
       'No silent dead air! Keep speaking and interacting while attendees follow along on their screen (toggle between AI Studio No-Code & Colab Python Cell live!). Step 1: Paste the strict System Instruction.',
       'Step 2 (press →): Toggle Structured Output ON (Temperature 0.0) so chatty prose is locked out.',
       'Step 3 (press →): Paste Dev’s raw monthly UPI log.',
       'Step 4 (press →): Hit Run together! Ask the room: "Who caught all 3 hidden leaks totaling ₹34,164/year?"',
+      'QR Zoom Overlay (press →): Pops the Lab #1 QR code huge in the center of the projector so even the back row can scan! Toggle AI Studio vs. Direct Colab right inside the overlay if needed.',
     ],
   },
   {
@@ -164,12 +165,13 @@ export const STORY_SCENES: SceneDefinition[] = [
     durationMin: 5,
     startMinute: 43,
     aiConcept: 'Live Build: Grounded Auditing & Citations',
-    totalBeats: 4,
+    totalBeats: 5,
     speakerNotes: [
       'Follow along step-by-step! Step 1: Turn ON "Grounding with Google Search" in AI Studio (or tools=[{"google_search": {}}] in Colab).',
       'Step 2 (press →): Set the Compliance Auditor system instruction requiring exact [Clause] citations.',
       'Step 3 (press →): Paste the ApexBank Key Fact Statement.',
       'Step 4 (press →): Hit Run together! Ask someone in the room to read out the live RBI Repo Rate & scariest clause their PaisaBot found.',
+      'QR Zoom Overlay (press →): Pops the Lab #2 QR code huge in the center of the projector for easy scanning before moving to Act IV!',
     ],
   },
   {
@@ -232,10 +234,11 @@ export const STORY_SCENES: SceneDefinition[] = [
     durationMin: 2,
     startMinute: 58,
     aiConcept: 'Responsible AI in Finance',
-    totalBeats: 2,
+    totalBeats: 3,
     speakerNotes: [
       'Close the movie arc! Dev goes from ₹1,420 month-end panic to an automated ₹14,500/mo wealth system—leaks plugged, EMI trap dodged, emergency shield growing.',
       'Press → for the Golden Rule takeaway, Colab & AI Studio Take-Home QR code, and open Q&A!',
+      'QR Zoom Overlay (press →): Zooms the Take-Home Kit & Colab Notebooks QR huge into the center of the stage so the whole auditorium can scan during Q&A!',
     ],
   },
 ];

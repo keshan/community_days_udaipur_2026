@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
-import { Check, Code2, Copy, Play, Sparkles, Terminal } from 'lucide-react';
+import { Check, Code2, Copy, Maximize2, Play, Sparkles, Terminal } from 'lucide-react';
 import { AI_STUDIO_LAB_1, AI_STUDIO_LAB_2 } from '../data/indianDataset';
 import { COLAB_NB_1_URL } from '../components/WorkshopKitPage';
+import { QrSpotlightOverlay } from '../components/QrSpotlightOverlay';
 
 interface SceneLabProps {
   labNumber: 1 | 2;
@@ -62,7 +63,13 @@ const LIVE_OUTPUTS = {
 export function SceneLab({ labNumber, beat, onOpenKit }: SceneLabProps) {
   const [viewMode, setViewMode] = useState<'studio' | 'colab'>('studio');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [manualQrOpen, setManualQrOpen] = useState(false);
   const lab = labNumber === 1 ? AI_STUDIO_LAB_1 : AI_STUDIO_LAB_2;
+  const qrUrl =
+    viewMode === 'colab'
+      ? COLAB_NB_1_URL
+      : 'https://dev-paisabot-ai-finance-891121067050.asia-south1.run.app/?mode=kit';
+  const qrSpotlightOpen = beat >= 4 || manualQrOpen;
 
   const copyText = async (key: string, text: string) => {
     try {
@@ -184,20 +191,20 @@ export function SceneLab({ labNumber, beat, onOpenKit }: SceneLabProps) {
 
           {/* Dynamic QR: AI Studio Hub in studio mode, direct 1-click Google Colab in colab mode! */}
           <div className="glass-panel rounded-2xl p-3.5 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="p-1.5 bg-white rounded-xl shrink-0">
-                <QRCodeSVG
-                  value={
-                    viewMode === 'colab'
-                      ? COLAB_NB_1_URL
-                      : 'https://dev-paisabot-ai-finance-891121067050.asia-south1.run.app/?mode=kit'
-                  }
-                  size={74}
-                  level="M"
-                />
+            <button
+              type="button"
+              onClick={() => setManualQrOpen(true)}
+              title="Click (or press → after Step 4) to zoom QR for the auditorium"
+              className="flex items-center gap-3 text-left group cursor-pointer"
+            >
+              <div className="relative p-1.5 bg-white rounded-xl shrink-0 transition-transform group-hover:scale-105">
+                <QRCodeSVG value={qrUrl} size={74} level="M" />
+                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[var(--accent-primary)] text-slate-950 flex items-center justify-center shadow">
+                  <Maximize2 className="w-3 h-3" />
+                </span>
               </div>
               <div className="text-xs md:text-sm">
-                <div className="font-bold text-[var(--text-primary)]">
+                <div className="font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
                   {viewMode === 'colab'
                     ? 'Scan to Open Directly in Colab'
                     : 'Scan for AI Studio + Colab Kit'}
@@ -208,7 +215,7 @@ export function SceneLab({ labNumber, beat, onOpenKit }: SceneLabProps) {
                     : 'Prompts + 1-Click Colab Notebooks'}
                 </div>
               </div>
-            </div>
+            </button>
 
             <button
               type="button"
@@ -341,6 +348,54 @@ export function SceneLab({ labNumber, beat, onOpenKit }: SceneLabProps) {
           </div>
         </div>
       </div>
+
+      {/* Centered Auditorium QR Zoom Overlay (Beat 4 via → arrow, or click the QR card anytime) */}
+      <QrSpotlightOverlay
+        open={qrSpotlightOpen}
+        onClose={manualQrOpen ? () => setManualQrOpen(false) : undefined}
+        eyebrow={`Scan To Follow Along · Checkpoint #${labNumber}`}
+        title={viewMode === 'colab' ? 'Open Lab Notebook in Google Colab' : 'Open AI Studio + Colab Kit'}
+        subtitle={
+          viewMode === 'colab'
+            ? 'Launches 01_Dev_PaisaBot_AI_in_Finance_Workshop.ipynb directly in your browser — zero local setup.'
+            : 'Copy all prompts, Indian UPI datasets, and 1-click Google Colab notebooks on your phone or laptop.'
+        }
+        url={qrUrl}
+        urlLabel={
+          viewMode === 'colab'
+            ? 'colab.research.google.com/github/keshan/community_days_udaipur_2026'
+            : 'dev-paisabot-ai-finance ... .run.app/?mode=kit'
+        }
+        accentColor={viewMode === 'colab' ? 'var(--accent-secondary)' : 'var(--accent-primary)'}
+        headerExtra={
+          <div className="flex items-center gap-1 glass-panel p-1 rounded-2xl">
+            <button
+              type="button"
+              onClick={() => setViewMode('studio')}
+              className="px-3.5 py-1.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-1.5 cursor-pointer transition-all"
+              style={
+                viewMode === 'studio'
+                  ? { backgroundColor: 'var(--accent-primary)', color: '#070b14' }
+                  : { color: 'var(--text-secondary)' }
+              }
+            >
+              <Sparkles className="w-4 h-4" /> AI Studio + Kit
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('colab')}
+              className="px-3.5 py-1.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-1.5 cursor-pointer transition-all"
+              style={
+                viewMode === 'colab'
+                  ? { backgroundColor: 'var(--accent-secondary)', color: '#070b14' }
+                  : { color: 'var(--text-secondary)' }
+              }
+            >
+              <Code2 className="w-4 h-4" /> Direct Colab NB
+            </button>
+          </div>
+        }
+      />
     </div>
   );
 }
