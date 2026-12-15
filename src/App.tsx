@@ -28,6 +28,7 @@ import { SceneLab } from './scenes/SceneLab';
 import { SceneEmiTrap } from './scenes/SceneEmiTrap';
 import { SceneRagXray } from './scenes/SceneRagXray';
 import { SceneMultiAgent } from './scenes/SceneMultiAgent';
+import { SceneArchitectureEval } from './scenes/SceneArchitectureEval';
 import { ScenePrivacyStack } from './scenes/ScenePrivacyStack';
 import { SceneFinale } from './scenes/SceneFinale';
 import { NativeModal } from './components/NativeModal';
@@ -377,6 +378,7 @@ export default function App() {
                 <SceneLab labNumber={2} beat={beat} onOpenKit={() => setKitOpen(true)} />
               )}
               {currentScene.id === 'multi-agent' && <SceneMultiAgent beat={beat} />}
+              {currentScene.id === 'arch-eval' && <SceneArchitectureEval beat={beat} />}
               {currentScene.id === 'privacy-stack' && (
                 <ScenePrivacyStack
                   beat={beat}
