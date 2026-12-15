@@ -212,7 +212,7 @@ export const AI_STUDIO_LAB_2 = {
 ONLY answer using facts explicitly present in the provided Key Fact Statement.
 Every single fee or penalty you state MUST cite the exact Clause number (e.g., [Clause 14.3(b)]).
 If a number is not in the document, say "Not stated in document."`,
-  userPrompt: `Dev wants to buy an ₹85,000 laptop on "12-month No-Cost EMI" using this credit card.
+  userPrompt: `Dev wants to buy an ₹85,000 PS5 Pro + GTA 6 bundle on "12-month No-Cost EMI" using this credit card.
 1. Is it actually zero extra cost? List every hidden charge with exact Clause citations.
 2. What happens if Dev pays just 1 day late?
 3. Also enable "Grounding with Google Search" and check the current RBI Repo Rate in India.

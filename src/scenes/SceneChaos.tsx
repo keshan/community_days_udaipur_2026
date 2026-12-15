@@ -75,7 +75,7 @@ export function SceneChaos({ beat }: SceneProps) {
               </div>
 
               <p className="text-xl md:text-2xl text-[var(--text-secondary)] leading-relaxed">
-                &ldquo;PaisaBot… <strong className="text-[var(--text-primary)]">47 UPI pings</strong> later, where did my salary go—and can I afford an ₹85,000 laptop?&rdquo;
+                &ldquo;PaisaBot… <strong className="text-[var(--text-primary)]">47 UPI pings</strong> later, where did my salary go—and can I afford an ₹85,000 <strong className="text-[var(--accent-primary)]">PS5 + GTA 6 bundle</strong>?&rdquo;
               </p>
             </div>
 
@@ -378,7 +378,7 @@ export function SceneChaos({ beat }: SceneProps) {
                   </span>
                 </div>
                 <p className="text-lg md:text-xl text-[var(--text-primary)] leading-snug">
-                  &ldquo;0% No-Cost EMI is free! Go buy the ₹85,000 laptop today!&rdquo;
+                  &ldquo;0% No-Cost EMI is free! Go buy the ₹85,000 PS5 + GTA 6 bundle today!&rdquo;
                 </p>
                 <div className="p-4 rounded-2xl font-mono-code" style={{ backgroundColor: 'var(--surface-danger)' }}>
                   <div className="text-xs uppercase font-bold text-[var(--accent-danger)]">Hidden Reality</div>

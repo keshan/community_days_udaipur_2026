@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Calculator, Clock, Cpu, Laptop, Sparkles, TrendingUp } from 'lucide-react';
+import { ArrowRight, Calculator, Clock, Cpu, Gamepad2, Sparkles, TrendingUp } from 'lucide-react';
 
 interface SceneProps {
   beat: number;
@@ -104,7 +104,7 @@ export function SceneEmiTrap({ beat }: SceneProps) {
             <div className="md:col-span-6 rounded-3xl overflow-hidden border border-[var(--border-strong)] bg-[#070b14] shadow-2xl">
               <img
                 src="/assets/temptation.jpg"
-                alt="Dev tempted by a floating laptop hologram while PaisaBot warns him"
+                alt="Dev tempted by a floating PS5 and GTA 6 bundle while PaisaBot warns him"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -114,7 +114,7 @@ export function SceneEmiTrap({ beat }: SceneProps) {
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-mono-code text-sm font-bold uppercase tracking-widest"
                 style={{ backgroundColor: 'var(--surface-danger)', color: 'var(--accent-danger)' }}
               >
-                ACT III · THE TEMPTATION
+                ACT III · THE GTA 6 TEMPTATION
               </span>
 
               <h2 className="font-heading text-4xl md:text-5xl font-bold leading-[1.06]">
@@ -122,7 +122,7 @@ export function SceneEmiTrap({ beat }: SceneProps) {
               </h2>
 
               <p className="text-xl text-[var(--text-secondary)] leading-relaxed">
-                Dev spots a shiny <strong className="text-[var(--text-primary)]">₹85,000 laptop</strong>.
+                GTA 6 hype hits — Dev spots an <strong className="text-[var(--text-primary)]">₹85,000 PS5 Pro + GTA 6 bundle</strong>.
                 Marketing says <em>&ldquo;Zero Interest&rdquo;</em> — but PaisaBot Lv 2 is about to plug into a{' '}
                 <strong className="text-[var(--accent-primary)]">deterministic math tool</strong>.
               </p>
@@ -174,7 +174,7 @@ export function SceneEmiTrap({ beat }: SceneProps) {
                       : { color: 'var(--text-secondary)' }
                   }
                 >
-                  <Laptop className="w-4 h-4" /> EMI vs. SIP
+                  <Gamepad2 className="w-4 h-4" /> EMI vs. SIP
                 </button>
                 <button
                   type="button"
@@ -229,7 +229,7 @@ export function SceneEmiTrap({ beat }: SceneProps) {
 
                     <div className="space-y-1">
                       <div className="flex justify-between text-base">
-                        <span className="text-[var(--text-secondary)]">Gadget Price</span>
+                        <span className="text-[var(--text-secondary)]">PS5 + GTA 6 Price</span>
                         <strong className="font-mono-code whitespace-nowrap">
                           ₹{price.toLocaleString('en-IN')}
                         </strong>
@@ -305,7 +305,7 @@ export function SceneEmiTrap({ beat }: SceneProps) {
                         <span className="w-3 h-3 rounded-full bg-[var(--accent-emerald)]" /> Nifty SIP
                       </span>
                       <span className="flex items-center gap-1.5">
-                        <span className="w-3 h-3 rounded-full bg-[var(--accent-danger)]" /> Gadget Value
+                        <span className="w-3 h-3 rounded-full bg-[var(--accent-danger)]" /> PS5 Resale Value
                       </span>
                     </div>
                   </div>
@@ -336,7 +336,7 @@ export function SceneEmiTrap({ beat }: SceneProps) {
                       </div>
                     </div>
                     <div className="p-3.5 rounded-2xl border" style={{ backgroundColor: 'var(--surface-danger)', borderColor: 'color-mix(in srgb, var(--accent-danger) 38%, transparent)' }}>
-                      <div className="text-sm text-[var(--text-secondary)]">Gadget After {yearsHorizon}y</div>
+                      <div className="text-sm text-[var(--text-secondary)]">PS5 Value After {yearsHorizon}y</div>
                       <div className="font-mono-code text-2xl md:text-3xl font-bold text-[var(--accent-danger)] whitespace-nowrap">
                         ~₹{metrics.finalLaptopValue.toLocaleString('en-IN')}
                       </div>
