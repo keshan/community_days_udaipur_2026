@@ -148,6 +148,10 @@ export function WorkshopKitPage() {
             </div>
           ))}
         </div>
+
+        <footer className="pt-4 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">
+          <strong className="text-slate-200">Disclaimer:</strong> All views, prompts, and notebooks shared here are strictly the speaker&apos;s personal opinions and do not represent LSEG (London Stock Exchange Group) or Google. Provided for educational purposes only — not financial, investment, tax, or legal advice.
+        </footer>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Building2, Globe2, MapPin, Calendar, Sparkles } from 'lucide-react';
+import { ArrowRight, Building2, Globe2, MapPin, Calendar, ShieldAlert, Sparkles } from 'lucide-react';
 
 interface SceneProps {
   beat: number;
@@ -104,6 +104,16 @@ export function SceneTitle({ beat }: SceneProps) {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Clean Employer & Non-Financial-Advice Disclaimer */}
+            <div
+              className="md:col-span-12 pt-4 mt-1 border-t border-[var(--border-subtle)] flex items-start gap-3 text-xs md:text-sm text-[var(--text-secondary)] leading-relaxed"
+            >
+              <ShieldAlert className="w-4 h-4 md:w-5 md:h-5 text-[var(--accent-primary)] shrink-0 mt-0.5" />
+              <p>
+                <strong className="text-[var(--text-primary)]">Disclaimer:</strong> All views and examples shared today are strictly my own personal opinions and do not represent my employer (LSEG) or Google. Everything shown is for educational &amp; engineering demonstration only — <strong className="text-[var(--text-primary)]">not financial, investment, tax, or legal advice.</strong>
+              </p>
             </div>
           </motion.div>
         ) : (

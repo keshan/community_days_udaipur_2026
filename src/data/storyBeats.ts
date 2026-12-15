@@ -27,7 +27,7 @@ export const STORY_SCENES: SceneDefinition[] = [
     totalBeats: 4,
     speakerNotes: [
       'Beat 1 (Hook Curtain): Let the catchy question sit on screen for 3 seconds: "Can You Trust AI With Your Money?" Welcome Cloud Community Days Udaipur!',
-      'Beat 2 (Your Intro): Press → to reveal your stylized portrait & intro: Keshan Sodimana, Google Developer Expert in AI, AI Architect at LSEG (London Stock Exchange Group), joining all the way from Sri Lanka!',
+      'Beat 2 (Your Intro + Disclaimer): Press → to reveal your stylized portrait & intro: Keshan Sodimana, GDE in AI, AI Architect at LSEG, joining from Sri Lanka! Briefly note the disclaimer at the bottom: views are strictly your own (not LSEG/Google), and everything today is educational—not financial, tax, or investment advice.',
       'Beat 3 (Core Thesis): Press → to drop the thesis: "LLMs are brilliant poets, terrible accountants." Pause for effect.',
       'Beat 4 (Meet the Cast): Press → to reveal: "Starring Dev — who is a dev — great at debugging code, terrible at debugging his bank account, & PaisaBot (Lv 0)."',
     ],
