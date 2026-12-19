@@ -1,6 +1,16 @@
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Calculator, Clock, Cpu, Gamepad2, Sparkles, TrendingUp } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  Calculator,
+  Clock,
+  Cpu,
+  Gamepad2,
+  Percent,
+  Receipt,
+  Sparkles,
+} from 'lucide-react';
 
 interface SceneProps {
   beat: number;
@@ -9,45 +19,22 @@ interface SceneProps {
 export function SceneEmiTrap({ beat }: SceneProps) {
   const [price, setPrice] = useState(85000);
   const [tenureMonths, setTenureMonths] = useState(12);
-  const [sipRate, setSipRate] = useState(12);
-  const [yearsHorizon, setYearsHorizon] = useState(5);
+  const [bankRate, setBankRate] = useState(16);
+  const [sipRate] = useState(12);
   const [mode, setMode] = useState<'emi' | 'timemachine'>('emi');
 
   const metrics = useMemo(() => {
-    const annualBankRate = 0.16;
-    const r = annualBankRate / 12;
+    const r = bankRate / 100 / 12;
     const baseEmi = price / tenureMonths;
     const discountedPrincipal = (baseEmi * (1 - Math.pow(1 + r, -tenureMonths))) / r;
-    const hiddenInterest = Math.max(0, price - discountedPrincipal);
+    const hiddenInterest = Math.max(0, Math.round(price - discountedPrincipal));
     const gstOnInterest = Math.round(hiddenInterest * 0.18);
-    const processingFeeWithGst = Math.round(1499 * 1.18);
+    const processingFeeBase = 1499;
+    const processingFeeWithGst = Math.round(processingFeeBase * 1.18);
     const hiddenExtraCost = gstOnInterest + processingFeeWithGst;
     const trueEmiOutflow = price + hiddenExtraCost;
-
-    const monthlySipRate = sipRate / 100 / 12;
-    const totalMonths = yearsHorizon * 12;
-
-    const sipCurve: number[] = [];
-    const emiDepreciatedValue: number[] = [];
-    let portfolio = 0;
-
-    for (let m = 0; m <= totalMonths; m++) {
-      if (m > 0) {
-        portfolio = portfolio * (1 + monthlySipRate);
-        if (m <= tenureMonths) {
-          portfolio += baseEmi;
-        }
-      }
-      if (m % 6 === 0) {
-        sipCurve.push(Math.round(portfolio));
-        const yrs = m / 12;
-        emiDepreciatedValue.push(Math.round(price * Math.pow(0.72, yrs)));
-      }
-    }
-
-    const finalSipWealth = Math.round(portfolio);
-    const finalLaptopValue = emiDepreciatedValue[emiDepreciatedValue.length - 1] ?? 0;
-    const wealthGap = finalSipWealth - finalLaptopValue;
+    const extraPct = ((hiddenExtraCost / price) * 100).toFixed(1);
+    const annualizedEffectivePct = ((hiddenExtraCost / price) * (12 / tenureMonths) * 2 * 100).toFixed(1);
 
     // Compounding Time Machine: ₹10,000/mo SIP until age 55 (12% Direct vs 11% Regular MF 1% drag)
     const calcSipFV = (monthly: number, ratePct: number, years: number) => {
@@ -62,31 +49,52 @@ export function SceneEmiTrap({ beat }: SceneProps) {
 
     return {
       baseEmi: Math.round(baseEmi),
+      discountedPrincipal: Math.round(discountedPrincipal),
+      hiddenInterest,
+      gstOnInterest,
+      processingFeeWithGst,
       hiddenExtraCost,
       trueEmiOutflow,
-      finalSipWealth,
-      finalLaptopValue,
-      wealthGap,
-      sipCurve,
-      emiDepreciatedValue,
+      extraPct,
+      annualizedEffectivePct,
       startAt24Direct,
       startAt24Regular,
       startAt34Direct,
       regularFeeLoss: startAt24Direct - startAt24Regular,
     };
-  }, [price, tenureMonths, sipRate, yearsHorizon]);
-
-  const maxVal = Math.max(...metrics.sipCurve, price, 100000);
-  const toPath = (values: number[]) =>
-    values
-      .map((v, i) => {
-        const x = 32 + (i / Math.max(1, values.length - 1)) * 400;
-        const y = 158 - (v / maxVal) * 130;
-        return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
-      })
-      .join(' ');
+  }, [price, tenureMonths, bankRate, sipRate]);
 
   const formatCrore = (val: number) => `₹${(val / 10000000).toFixed(2)} Cr`;
+
+  const costLayers = [
+    {
+      step: '01 · THE ILLUSION',
+      title: `Underlying ${bankRate}% p.a. Bank Interest`,
+      detail: `Principal is silently discounted to ₹${metrics.discountedPrincipal.toLocaleString('en-IN')}, then ₹${metrics.hiddenInterest.toLocaleString('en-IN')} bank interest is charged back — and you lose any instant cash/card discount.`,
+      badge: `₹${metrics.hiddenInterest.toLocaleString('en-IN')} taxed base`,
+      color: 'var(--accent-primary)',
+      bg: 'var(--surface-amber)',
+      icon: Percent,
+    },
+    {
+      step: '02 · HIDDEN TAX',
+      title: '18% GST on Every Monthly Interest Component',
+      detail: `Because the bank still charges ₹${metrics.hiddenInterest.toLocaleString('en-IN')} interest behind the scenes, 18% GST is billed every single month — never waived by the merchant.`,
+      badge: `+₹${metrics.gstOnInterest.toLocaleString('en-IN')}`,
+      color: 'var(--accent-danger)',
+      bg: 'var(--surface-danger)',
+      icon: Receipt,
+    },
+    {
+      step: '03 · UPFRONT FEE',
+      title: 'EMI Conversion Processing Fee + 18% GST',
+      detail: 'Non-refundable ₹1,499 bank conversion fee + ₹270 GST quietly hits Statement #1 the moment you swipe.',
+      badge: `+₹${metrics.processingFeeWithGst.toLocaleString('en-IN')}`,
+      color: 'var(--accent-danger)',
+      bg: 'var(--surface-danger)',
+      icon: AlertTriangle,
+    },
+  ];
 
   return (
     <div className="w-full h-full flex flex-col justify-center px-6 md:px-12 lg:px-16 py-3 gap-3.5 overflow-y-auto">
@@ -143,7 +151,7 @@ export function SceneEmiTrap({ beat }: SceneProps) {
             </div>
           </motion.div>
         ) : (
-          /* SHOT 2 & 3: Live Function Calling Simulator + Age 24 vs. 34 Compounding Time Machine! */
+          /* SHOT 2 & 3: Live Function Calling Hidden-Cost X-Ray + Optional Age 24 vs. 34 Time Machine */
           <motion.div
             key="simulator-shot"
             initial={{ opacity: 0, x: 36 }}
@@ -157,12 +165,12 @@ export function SceneEmiTrap({ beat }: SceneProps) {
                 </span>
                 <h2 className="font-heading text-3xl md:text-4xl font-bold mt-0.5">
                   {mode === 'emi'
-                    ? 'The "No-Cost EMI" Trap: Live Wealth Diverger'
+                    ? 'The "0% No-Cost EMI" Trap: Hidden Cost X-Ray'
                     : 'Compounding Time Machine: Age 24 vs. Age 34'}
                 </h2>
               </div>
 
-              {/* Mode Switcher: EMI Diverger vs. Age 24/34 Time Machine */}
+              {/* Mode Switcher: Hidden Cost X-Ray vs. Age 24/34 Time Machine */}
               <div className="flex items-center gap-2 glass-panel p-1.5 rounded-2xl">
                 <button
                   type="button"
@@ -174,7 +182,7 @@ export function SceneEmiTrap({ beat }: SceneProps) {
                       : { color: 'var(--text-secondary)' }
                   }
                 >
-                  <Gamepad2 className="w-4 h-4" /> EMI vs. SIP
+                  <Gamepad2 className="w-4 h-4" /> Hidden EMI Cost
                 </button>
                 <button
                   type="button"
@@ -203,7 +211,7 @@ export function SceneEmiTrap({ beat }: SceneProps) {
                 style={{ backgroundColor: 'var(--surface-inset)' }}
               >
                 {mode === 'emi'
-                  ? `compare_emi_vs_sip(price=${price}, months=${tenureMonths}, sip=${sipRate}%)`
+                  ? `audit_nocost_emi(price=${price}, months=${tenureMonths}, bank_rate=${bankRate}%)`
                   : `simulate_compounding(sip=10000, rate=${sipRate}%, start_ages=[24, 34])`}
               </div>
               <ArrowRight className="w-4 h-4 text-[var(--text-muted)]" />
@@ -215,130 +223,186 @@ export function SceneEmiTrap({ beat }: SceneProps) {
 
             {mode === 'emi' ? (
               <div className="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 min-h-0">
-                {/* Left Sliders */}
-                <div className="md:col-span-5 glass-panel rounded-3xl p-5 flex flex-col justify-between gap-3">
-                  <div className="space-y-3.5">
+                {/* Left: Live Stage Sliders + Verdict */}
+                <div className="md:col-span-5 glass-panel rounded-3xl p-5 flex flex-col justify-between gap-4">
+                  <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-mono-code uppercase tracking-wider text-[var(--text-secondary)] font-bold">
                         Live Stage Sliders
                       </span>
                       <span className="text-xs font-mono-code font-bold text-[var(--accent-emerald)]">
-                        Exact Math
+                        Deterministic Python
                       </span>
                     </div>
 
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <div className="flex justify-between text-base">
                         <span className="text-[var(--text-secondary)]">PS5 + GTA 6 Price</span>
                         <strong className="font-mono-code whitespace-nowrap">
                           ₹{price.toLocaleString('en-IN')}
                         </strong>
                       </div>
-                      <input type="range" min={30000} max={150000} step={5000} value={price} onChange={(e) => setPrice(Number(e.target.value))} className="w-full" />
+                      <input
+                        type="range"
+                        min={30000}
+                        max={150000}
+                        step={5000}
+                        value={price}
+                        onChange={(e) => setPrice(Number(e.target.value))}
+                        className="w-full"
+                      />
                     </div>
 
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <div className="flex justify-between text-base">
                         <span className="text-[var(--text-secondary)]">EMI Tenure</span>
                         <strong className="font-mono-code whitespace-nowrap">
                           {tenureMonths}m (₹{metrics.baseEmi.toLocaleString('en-IN')}/mo)
                         </strong>
                       </div>
-                      <input type="range" min={6} max={24} step={3} value={tenureMonths} onChange={(e) => setTenureMonths(Number(e.target.value))} className="w-full" />
+                      <input
+                        type="range"
+                        min={6}
+                        max={24}
+                        step={3}
+                        value={tenureMonths}
+                        onChange={(e) => setTenureMonths(Number(e.target.value))}
+                        className="w-full"
+                      />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="space-y-1">
-                        <div className="flex justify-between text-sm">
-                          <span className="text-[var(--text-secondary)]">SIP Return</span>
-                          <strong className="font-mono-code text-[var(--accent-emerald)]">{sipRate}%</strong>
-                        </div>
-                        <input type="range" min={8} max={16} step={1} value={sipRate} onChange={(e) => setSipRate(Number(e.target.value))} className="w-full" />
+                    <div className="space-y-1.5">
+                      <div className="flex justify-between text-base">
+                        <span className="text-[var(--text-secondary)]">Hidden Bank Rate</span>
+                        <strong className="font-mono-code text-[var(--accent-primary)] whitespace-nowrap">
+                          {bankRate}% p.a.
+                        </strong>
                       </div>
-                      <div className="space-y-1">
-                        <div className="flex justify-between text-sm">
-                          <span className="text-[var(--text-secondary)]">Horizon</span>
-                          <strong className="font-mono-code text-[var(--accent-primary)]">{yearsHorizon} yrs</strong>
-                        </div>
-                        <input type="range" min={3} max={10} step={1} value={yearsHorizon} onChange={(e) => setYearsHorizon(Number(e.target.value))} className="w-full" />
-                      </div>
+                      <input
+                        type="range"
+                        min={13}
+                        max={18}
+                        step={1}
+                        value={bankRate}
+                        onChange={(e) => setBankRate(Number(e.target.value))}
+                        className="w-full"
+                      />
                     </div>
                   </div>
 
+                  {/* Bottom Summary Box */}
                   <div
-                    className="p-4 rounded-2xl border space-y-1 text-sm"
+                    className="p-4 rounded-2xl border space-y-2"
                     style={{
                       backgroundColor: 'var(--surface-danger)',
-                      borderColor: 'color-mix(in srgb, var(--accent-danger) 40%, transparent)',
+                      borderColor: 'color-mix(in srgb, var(--accent-danger) 42%, transparent)',
                     }}
                   >
-                    <div className="font-bold text-[var(--accent-danger)]">
-                      Hidden &ldquo;No-Cost&rdquo; EMI Fees:
-                    </div>
-                    <div className="flex justify-between text-[var(--text-secondary)]">
-                      <span>18% GST on interest + Processing Fee</span>
-                      <span className="font-mono-code font-bold text-[var(--accent-danger)] whitespace-nowrap">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="font-bold text-[var(--accent-danger)]">Hidden Extra Cost</span>
+                      <span className="font-mono-code text-xl font-bold text-[var(--accent-danger)] whitespace-nowrap">
                         +₹{metrics.hiddenExtraCost.toLocaleString('en-IN')}
                       </span>
                     </div>
-                    <div className="flex justify-between font-bold text-[var(--text-primary)]">
-                      <span>Actual Outflow</span>
-                      <span className="font-mono-code whitespace-nowrap">
-                        ₹{metrics.trueEmiOutflow.toLocaleString('en-IN')}
-                      </span>
+                    <div className="flex items-center justify-between text-xs font-mono-code text-[var(--text-secondary)]">
+                      <span>Effective Extra Burden</span>
+                      <strong className="text-[var(--text-primary)]">
+                        ~{metrics.annualizedEffectivePct}% p.a. (NOT 0%!)
+                      </strong>
                     </div>
                   </div>
                 </div>
 
-                {/* Right Wealth Diverger SVG */}
-                <div className="md:col-span-7 glass-panel rounded-3xl p-5 flex flex-col justify-between accent-ring">
+                {/* Right: Forensic Hidden-Cost X-Ray Breakdown (Zero unnatural charts!) */}
+                <div className="md:col-span-7 glass-panel accent-ring rounded-3xl p-5 flex flex-col justify-between gap-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-heading text-2xl md:text-3xl font-bold flex items-center gap-2">
-                      <TrendingUp className="w-6 h-6 text-[var(--accent-emerald)]" />
-                      {yearsHorizon}y Wealth Gap:{' '}
-                      <span className="font-mono-code text-[var(--accent-primary)] whitespace-nowrap">
-                        ₹{metrics.wealthGap.toLocaleString('en-IN')}
-                      </span>
+                    <h3 className="font-heading text-2xl md:text-3xl font-bold">
+                      Where Does{' '}
+                      <span className="font-mono-code text-[var(--accent-danger)] whitespace-nowrap">
+                        +₹{metrics.hiddenExtraCost.toLocaleString('en-IN')}
+                      </span>{' '}
+                      Hide?
                     </h3>
-                    <div className="flex items-center gap-4 text-sm font-medium">
-                      <span className="flex items-center gap-1.5">
-                        <span className="w-3 h-3 rounded-full bg-[var(--accent-emerald)]" /> Nifty SIP
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <span className="w-3 h-3 rounded-full bg-[var(--accent-danger)]" /> PS5 Resale Value
-                      </span>
-                    </div>
+                    <span
+                      className="px-3 py-1 rounded-full font-mono-code text-xs font-bold"
+                      style={{ backgroundColor: 'var(--surface-danger)', color: 'var(--accent-danger)' }}
+                    >
+                      +{metrics.extraPct}% OVER STICKER PRICE
+                    </span>
                   </div>
 
-                  <div className="relative my-1 flex-1 flex items-center min-h-[145px]">
-                    <svg viewBox="0 0 500 185" className="w-full h-full max-h-[210px] overflow-visible">
-                      {[0.25, 0.5, 0.75, 1].map((g) => (
-                        <line key={g} x1="32" x2="432" y1={158 - g * 130} y2={158 - g * 130} stroke="var(--border-subtle)" strokeDasharray="4 4" />
-                      ))}
-                      <motion.path d={toPath(metrics.sipCurve)} fill="none" stroke="var(--accent-emerald)" strokeWidth="4.5" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: beat >= 2 ? 1 : 0.45 }} transition={{ duration: 0.9 }} />
-                      <motion.path d={toPath(metrics.emiDepreciatedValue)} fill="none" stroke="var(--accent-danger)" strokeWidth="4" strokeDasharray="7 5" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: beat >= 2 ? 1 : 0.45 }} transition={{ duration: 0.9 }} />
-                      <text x="438" y={158 - (metrics.finalSipWealth / maxVal) * 130 + 5} fill="var(--accent-emerald)" fontSize="14" fontFamily="JetBrains Mono" fontWeight="700">
-                        ₹{(metrics.finalSipWealth / 1000).toFixed(0)}k
-                      </text>
-                      <text x="438" y={158 - (metrics.finalLaptopValue / maxVal) * 130 + 5} fill="var(--accent-danger)" fontSize="14" fontFamily="JetBrains Mono" fontWeight="700">
-                        ₹{(metrics.finalLaptopValue / 1000).toFixed(0)}k
-                      </text>
-                      <text x="32" y="180" fill="var(--text-muted)" fontSize="13" fontFamily="JetBrains Mono">Today</text>
-                      <text x="380" y="180" fill="var(--text-muted)" fontSize="13" fontFamily="JetBrains Mono">Year {yearsHorizon}</text>
-                    </svg>
+                  <div className="space-y-3 flex-1 flex flex-col justify-center">
+                    {costLayers.map((layer, idx) => {
+                      const Icon = layer.icon;
+                      const unlocked = beat >= 2 || idx === 0;
+                      return (
+                        <motion.div
+                          key={layer.step}
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: unlocked ? 1 : 0.35, y: 0 }}
+                          transition={{ delay: idx * 0.1 }}
+                          className="p-3.5 rounded-2xl border flex items-start justify-between gap-3"
+                          style={{
+                            backgroundColor: layer.bg,
+                            borderColor: `color-mix(in srgb, ${layer.color} 40%, transparent)`,
+                          }}
+                        >
+                          <div className="flex items-start gap-3">
+                            <div
+                              className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
+                              style={{ backgroundColor: 'var(--bg-card-solid)', color: layer.color }}
+                            >
+                              <Icon className="w-5 h-5" />
+                            </div>
+                            <div>
+                              <div className="text-[11px] font-mono-code font-bold uppercase tracking-wider" style={{ color: layer.color }}>
+                                {layer.step}
+                              </div>
+                              <div className="font-heading text-base md:text-lg font-bold text-[var(--text-primary)] leading-snug">
+                                {layer.title}
+                              </div>
+                              <p className="text-xs md:text-sm text-[var(--text-secondary)] mt-0.5 leading-snug">
+                                {layer.detail}
+                              </p>
+                            </div>
+                          </div>
+                          <span
+                            className="px-3 py-1 rounded-xl font-mono-code text-xs md:text-sm font-bold whitespace-nowrap shrink-0"
+                            style={{ backgroundColor: 'var(--bg-card-solid)', color: layer.color }}
+                          >
+                            {layer.badge}
+                          </span>
+                        </motion.div>
+                      );
+                    })}
                   </div>
 
+                  {/* Advertised vs. True Outflow Comparison Strip */}
                   <div className="grid grid-cols-2 gap-3 shrink-0">
-                    <div className="p-3.5 rounded-2xl border" style={{ backgroundColor: 'var(--surface-emerald)', borderColor: 'color-mix(in srgb, var(--accent-emerald) 38%, transparent)' }}>
-                      <div className="text-sm text-[var(--text-secondary)]">Index SIP ({yearsHorizon}y)</div>
-                      <div className="font-mono-code text-2xl md:text-3xl font-bold text-[var(--accent-emerald)] whitespace-nowrap">
-                        ₹{metrics.finalSipWealth.toLocaleString('en-IN')}
+                    <div
+                      className="p-3.5 rounded-2xl border border-[var(--border-subtle)]"
+                      style={{ backgroundColor: 'var(--surface-inset)' }}
+                    >
+                      <div className="text-xs font-mono-code uppercase text-[var(--text-muted)] font-bold">
+                        Marketing Poster Says
+                      </div>
+                      <div className="font-mono-code text-2xl md:text-3xl font-bold text-[var(--text-primary)] whitespace-nowrap mt-0.5">
+                        ₹{price.toLocaleString('en-IN')}{' '}
+                        <span className="text-sm font-normal text-[var(--text-muted)]">(0%)</span>
                       </div>
                     </div>
-                    <div className="p-3.5 rounded-2xl border" style={{ backgroundColor: 'var(--surface-danger)', borderColor: 'color-mix(in srgb, var(--accent-danger) 38%, transparent)' }}>
-                      <div className="text-sm text-[var(--text-secondary)]">PS5 Value After {yearsHorizon}y</div>
-                      <div className="font-mono-code text-2xl md:text-3xl font-bold text-[var(--accent-danger)] whitespace-nowrap">
-                        ~₹{metrics.finalLaptopValue.toLocaleString('en-IN')}
+                    <div
+                      className="p-3.5 rounded-2xl border"
+                      style={{
+                        backgroundColor: 'var(--surface-danger)',
+                        borderColor: 'color-mix(in srgb, var(--accent-danger) 42%, transparent)',
+                      }}
+                    >
+                      <div className="text-xs font-mono-code uppercase text-[var(--accent-danger)] font-bold">
+                        Dev Actually Pays (Tool Verified)
+                      </div>
+                      <div className="font-mono-code text-2xl md:text-3xl font-bold text-[var(--accent-danger)] whitespace-nowrap mt-0.5">
+                        ₹{metrics.trueEmiOutflow.toLocaleString('en-IN')}
                       </div>
                     </div>
                   </div>

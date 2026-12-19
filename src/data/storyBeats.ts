@@ -135,8 +135,8 @@ export const STORY_SCENES: SceneDefinition[] = [
     totalBeats: 3,
     speakerNotes: [
       'Beat 1 (Temptation Cutscene): GTA 6 hype hits — show Dev hypnotized by the floating ₹85,000 PS5 Pro + GTA 6 bundle while crimson credit-card ribbons curl beneath it! Raise hands: is No-Cost EMI really ₹0 extra?',
-      'Beat 2: Reveal the Gemini Router → Exact Code Engine pipeline. Drag the sliders live while the crowd shouts gadget prices and SIP returns!',
-      'Beat 3: Click the "Age 24 vs. 34 + Direct MF" tab! Watch the room gasp at ₹3.99 Cr vs ₹1.14 Cr—and the ₹82 Lakh hidden 1% Regular Mutual Fund fee drag!',
+      'Beat 2: Reveal the Gemini Router → Exact Code Engine pipeline and expose Layer 1 of the "0% EMI" illusion (discounted principal + underlying 16% bank interest). Drag the Price/Tenure sliders live!',
+      'Beat 3: Press → to reveal Layers 2 & 3 (18% GST on monthly interest + ₹1,769 processing fee = +₹3,016 hidden over sticker price!). Optionally click "Age 24 vs. 34 + Direct MF" to show compounding!',
     ],
   },
   {
