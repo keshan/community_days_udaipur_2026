@@ -71,7 +71,7 @@ export function SceneFinale({ beat, onOpenKit }: SceneProps) {
               {[
                 { lv: 'Lv 1 · Multimodal + JSON', win: 'Plugged ₹34,164/yr in silent AutoPay leaks' },
                 { lv: 'Lv 2 · Function Calling', win: 'Exposed hidden EMI GST & Direct MF 1% drag' },
-                { lv: 'Lv 3 · RAG + Grounding', win: 'Cited 43.2% APR bank traps & live RBI policy' },
+                { lv: 'Lv 3 · RAG + Grounding', win: 'Cited 3.6%/mo late interest traps & live RBI policy' },
                 { lv: 'Lv 4 · Agents + Gemma', win: 'Enforced 6-month Emergency Shield privately' },
               ].map((item) => (
                 <div

@@ -31,7 +31,7 @@ const SIMULATED_RESPONSES: Record<string, string> = {
   'How much do I save in 5 years by cancelling 3 AutoPay leaks?':
     '[Calculator Tool] (649 + 899 + 1,299) × 12 = ₹34,164/yr exact cash saved.\n[Strategist] Invested into a 12% Direct Nifty 50 SIP for 5 years → ~₹2.34 Lakhs wealth created!',
   'ELSS tax-saver vs. 6-month Emergency Fund first?':
-    '[Guardrail Policy #1] Emergency Fund is ₹72,000 (2.1m vs 6m floor ₹2.04L).\n[Strategist] Build a Liquid Fund / Sweep FD first so emergencies never force 43.2% APR credit card debt.',
+    '[Guardrail Policy #1] Emergency Fund is ₹72,000 (2.1m vs 6m floor ₹2.04L).\n[Strategist] Build a Liquid Fund / Sweep FD first so emergencies never force 3.6%/mo late credit card debt.',
 };
 
 export function ScenePrivacyStack({ beat, liveMode, geminiApiKey }: SceneProps) {

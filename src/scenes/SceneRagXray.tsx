@@ -24,7 +24,7 @@ const CLAUSES = [
     id: '18.1',
     sim: '0.89',
     title: 'Clause 18.1 · 1-Day Late & CIBIL Hit',
-    text: '1 day late cancels ALL interest-free periods, triggers 43.2% APR revolving charges + hurts CIBIL.',
+    text: '1 day late cancels ALL interest-free periods, triggers 3.6%/mo late interest + hurts CIBIL.',
     severity: 'danger',
   },
 ];
@@ -40,7 +40,7 @@ const NOISE_STARS = [
 const TARGET_STARS = [
   { x: 645, y: 62, label: 'Clause 11.2 · 18% GST', score: '0.94', color: '#f5b942' },
   { x: 695, y: 136, label: 'Clause 14.3(b) · ₹1,769 Fee', score: '0.91', color: '#f5b942' },
-  { x: 638, y: 204, label: 'Clause 18.1 · 43.2% APR', score: '0.89', color: '#fb7185' },
+  { x: 638, y: 204, label: 'Clause 18.1 · 3.6%/mo Late', score: '0.89', color: '#fb7185' },
 ];
 
 export function SceneRagXray({ beat }: SceneProps) {
@@ -229,7 +229,7 @@ export function SceneRagXray({ beat }: SceneProps) {
                         <span className="font-mono-code font-bold text-[var(--accent-primary)]">[14.3(b)]</span> +{' '}
                         <strong>18% GST</strong>{' '}
                         <span className="font-mono-code font-bold text-[var(--accent-primary)]">[11.2]</span>. 1 day late ={' '}
-                        <strong>43.2% APR</strong>{' '}
+                        <strong>3.6%/mo late interest</strong>{' '}
                         <span className="font-mono-code font-bold text-[var(--accent-danger)]">[18.1]</span>.&rdquo;
                       </p>
                     </div>

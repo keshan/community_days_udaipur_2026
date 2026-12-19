@@ -152,7 +152,7 @@ export const STORY_SCENES: SceneDefinition[] = [
     totalBeats: 3,
     speakerNotes: [
       'Beat 1 (Vector Constellation Explainer): Teach Embeddings & RAG visually! A 42-page ApexBank PDF turns into stars in 2D meaning-space; Dev’s query shoots a laser directly to the 3 nearest penalty stars (similarity 0.94, 0.91, 0.89).',
-      'Beat 2: Press → to inspect the 3 retrieved clauses (18% GST, ₹1,769 fee, 43.2% APR + CIBIL hit).',
+      'Beat 2: Press → to inspect the 3 retrieved clauses (18% GST, ₹1,769 fee, 3.6%/mo late interest + CIBIL hit).',
       'Beat 3: Press → to unlock Lv 3 — Grounded verdict with mandatory [Clause] citations + Google Search Grounding for live RBI Repo Rates & Old vs New Tax Regime slabs.',
     ],
   },

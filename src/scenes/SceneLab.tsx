@@ -55,7 +55,7 @@ const LIVE_OUTPUTS = {
   2: `🚨 Hidden "No-Cost EMI" Charges Caught:
 • 18% monthly GST on 16% p.a. interest [Clause 11.2]
 • ₹1,499 + 18% GST (₹1,769) upfront processing fee [Clause 14.3(b)]
-• 1 day late => 43.2% APR revolving cascade + ₹1,300 fee [Clause 18.1]
+• 1 day late => 3.6%/mo late interest cascade + ₹1,300 fee [Clause 18.1]
 
 🌐 [Google Search Grounding] Verified live RBI Repo Rate & Union Budget New Tax Regime slabs.`,
 };
@@ -91,7 +91,7 @@ export function SceneLab({ labNumber, beat, onOpenKit }: SceneLabProps) {
           { title: '1. Enable Search Grounding', desc: 'Switch ON "Grounding with Google Search" in Tools.' },
           { title: '2. Mandate [Clause] Citations', desc: 'Tell PaisaBot: never invent policy terms outside the PDF.' },
           { title: '3. Paste ApexBank Fine Print', desc: 'Feed the Key Fact Statement clauses right into context.' },
-          { title: '4. Audit Live Together!', desc: 'Catch the 18% GST, ₹1,769 fee, 43.2% APR & live RBI rate!' },
+          { title: '4. Audit Live Together!', desc: 'Catch the 18% GST, ₹1,769 fee, 3.6%/mo late interest & live RBI rate!' },
         ];
 
   const activeStep = Math.min(3, beat);

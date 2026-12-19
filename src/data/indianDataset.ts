@@ -202,7 +202,7 @@ Clause 11.2 (Promotional "No-Cost" EMI Offers): Merchant upfront discount offset
 
 Clause 14.3(b) (Processing & Foreclosure Charges): Every EMI conversion attracts a one-time non-refundable processing fee of ₹1,499 + 18% GST (₹1,769). Foreclosure attracts 3% of remaining principal + GST.
 
-Clause 18.1 (Default / Late Payment Cascade): Missing the Minimum Amount Due by even 1 calendar day cancels the promotional interest-free period across ALL retail spends and triggers a 3.6% per month (43.2% APR) revolving finance charge plus ₹1,300 late fee.`;
+Clause 18.1 (Default / Late Payment Cascade): Missing the Minimum Amount Due by even 1 calendar day cancels the promotional interest-free period across ALL retail spends and triggers a 3.6%/mo late interest revolving finance charge plus ₹1,300 late fee.`;
 
 export const AI_STUDIO_LAB_2 = {
   title: 'Hands-On Lab #2: Catch Hidden Bank Fees with Grounding',
