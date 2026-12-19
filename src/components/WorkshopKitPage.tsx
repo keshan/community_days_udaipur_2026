@@ -51,12 +51,6 @@ export function WorkshopKitPage() {
             >
               GitHub Repo <ExternalLink className="w-3.5 h-3.5" />
             </a>
-            <a
-              href="/"
-              className="px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-semibold hover:bg-slate-800"
-            >
-              ← Slides
-            </a>
           </div>
         </div>
 
